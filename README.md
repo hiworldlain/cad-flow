@@ -111,7 +111,9 @@ python3 scripts/run_demos.py
 ```text
 runs/<task_id>/deliverables/
 ├── preview.html                   # 离线交互式 2D 看图器（缩放/图层开关/蓝图模式/测距/QA高亮）
-├── cad/<图号>_RevA.dxf            # AutoCAD / 中望 / 浩辰 / LibreCAD 可编辑标准 DXF
+├── cad/
+│   ├── <图号>_RevA.dxf            # AutoCAD / 中望 / 浩辰 / LibreCAD 直接打开编辑的标准 DXF
+│   └── <图号>_RevA.lsp            # AutoCAD 原生 AutoLISP 脚本（APPLOAD 加载即生成全图）
 ├── sheets/
 │   ├── <图号>_RevA.pdf            # 1:1 物理图幅矢量打印稿
 │   ├── <图号>_RevA.svg            # 分图层矢量图

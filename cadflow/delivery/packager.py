@@ -10,6 +10,7 @@ import shutil
 from pathlib import Path
 from typing import Any
 
+from cadflow.cad.autolisp import export_dxf_to_autolisp
 from cadflow.delivery.html_viewer import generate_interactive_html
 from cadflow.models.review import ReviewReport
 from cadflow.models.spec import TaskSpec
@@ -45,12 +46,14 @@ def package_deliverables(
 
     stem = _safe_filename(f"{spec.metadata.drawing_no}_Rev{spec.metadata.rev}")
 
-    # Copy CAD & rendered sheets
+    # Copy CAD (.dxf) & generate native AutoLISP (.lsp) + rendered sheets
     final_dxf = cad_dir / f"{stem}.dxf"
+    final_lsp = cad_dir / f"{stem}.lsp"
     final_pdf = sheets_dir / f"{stem}.pdf"
     final_svg = sheets_dir / f"{stem}.svg"
     final_png = sheets_dir / f"{stem}.png"
     shutil.copy2(dxf_path, final_dxf)
+    export_dxf_to_autolisp(final_dxf, final_lsp, command_name=spec.metadata.drawing_no)
     shutil.copy2(pdf_path, final_pdf)
     shutil.copy2(svg_path, final_svg)
     shutil.copy2(png_path, final_png)
@@ -96,6 +99,7 @@ def package_deliverables(
     # Relative download links for preview.html
     file_links = {
         "CAD Editable (.dxf)": f"cad/{final_dxf.name}",
+        "AutoCAD AutoLISP (.lsp)": f"cad/{final_lsp.name}",
         "Print-Ready Sheet (.pdf)": f"sheets/{final_pdf.name}",
         "Vector Drawing (.svg)": f"sheets/{final_svg.name}",
         "High-Res Preview (.png)": f"sheets/{final_png.name}",
