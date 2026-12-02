@@ -245,9 +245,14 @@ class AS1100Standard(DrawingStandard):
         canvas.sheet_text((meta.project or meta.client or "CAD-FLOW ENGINEERING").upper(), (px(95.5), py(37.5)), height=fs_val * 0.95, align="MIDDLE_CENTER", layer="text", track_content=False)
 
         canvas.sheet_text("DRAWING TITLE", (px(58), py(30.3)), height=fs_lbl * 0.9, align="MIDDLE_LEFT", layer="text", track_content=False)
-        canvas.sheet_text(meta.title.upper(), (px(95.5), py(22.5)), height=max(3.4, 4.0 * sy), align="MIDDLE_CENTER", layer="text", track_content=False)
+        title_upper = meta.title.upper()
+        title_max_w = 73.0 * sx
+        title_h = min(max(3.4, 4.0 * sy), title_max_w / max(1.0, len(title_upper) * 0.60))
+        title_h = max(2.4, title_h)
+        canvas.sheet_text(title_upper, (px(95.5), py(22.5)), height=title_h, align="MIDDLE_CENTER", layer="text", track_content=False)
         if meta.subtitle:
-            canvas.sheet_text(meta.subtitle, (px(95.5), py(15.0)), height=fs_val * 0.85, align="MIDDLE_CENTER", layer="text", track_content=False)
+            sub_h = min(fs_val * 0.85, title_max_w / max(1.0, len(meta.subtitle) * 0.58))
+            canvas.sheet_text(meta.subtitle, (px(95.5), py(15.0)), height=max(1.9, sub_h), align="MIDDLE_CENTER", layer="text", track_content=False)
 
         # Bottom strip of middle column: Material / Standard
         canvas.sheet_line((px(96), y0), (px(96), py(11)), layer="border_thin", track_content=False)
