@@ -1,0 +1,87 @@
+schema_version: '1.0'
+task_id: gb_motor_starter_elec
+domain: electrical
+standard: gb_t
+description: 中国国标 GB/T 4728 三相异步电机直接启停（DOL）控制电气原理图（含一次主回路、二次自锁控制回路、运行/故障指示灯与元器件明细表）。
+sheet:
+  size: A3
+  orientation: landscape
+  scale: NTS
+  units: mm
+metadata:
+  drawing_no: GB-EL-2026-301
+  title: 三相电机启停控制原理图
+  subtitle: 3-PHASE DOL MOTOR STARTER SCHEMATIC
+  project: 循环水泵房电气自控系统
+  client: 园区建设项目管理部
+  drawn_by: 赵工
+  checked_by: 孙工
+  approved_by: ''
+  rev: A
+  sheet_index: 1
+  sheet_total: 1
+  revisions:
+    - rev: A
+      date: '2026-12-01'
+      description: 电气施工图初版
+      author: 赵工
+      checker: 孙工
+parameters:
+  supply_voltage:
+    value: 380.0
+    unit: V
+    description: 三相主电源电压 3~50Hz
+  control_voltage:
+    value: 220.0
+    unit: V
+    description: 二次控制回路电压 AC220V
+  motor_power:
+    value: 7.5
+    unit: kW
+    description: 电机额定功率
+bom:
+  - item_no: 1
+    tag: QF1
+    name: 塑壳断路器
+    spec: 3P 32A 50kA
+    qty: 1
+    unit: 只
+  - item_no: 2
+    tag: KM1
+    name: 交流接触器
+    spec: 25A AC220V 1NO+1NC
+    qty: 1
+    unit: 只
+  - item_no: 3
+    tag: FR1
+    name: 热过载继电器
+    spec: 12-18A 1NO+1NC
+    qty: 1
+    unit: 只
+  - item_no: 4
+    tag: FU1
+    name: 控制熔断器
+    spec: RT18-32 / 6A
+    qty: 1
+    unit: 只
+  - item_no: 5
+    tag: SB1/SB2
+    name: 启停控制按钮
+    spec: 红(NC)/绿(NO) Ø22
+    qty: 2
+    unit: 只
+  - item_no: 6
+    tag: M1
+    name: 三相异步电动机
+    spec: Y2-132M-4 7.5kW
+    qty: 1
+    unit: 台
+notes:
+  - 1. 电气图形与文字符号均按 GB/T 4728 及 GB/T 5094 执行；
+  - 2. 主回路采用 BV-4mm2 铜芯导线，二次控制回路采用 BVR-1.0mm2 导线；
+  - 3. 电机外壳与柜体保护接地排 (PE) 可靠连接，接地电阻 ≤ 4Ω。
+review_policy:
+  require_human_approval: true
+  max_auto_fix_iterations: 3
+  enable_visual_review: true
+  min_text_height_mm: 2.5

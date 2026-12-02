@@ -1,0 +1,120 @@
+schema_version: '1.0'
+task_id: as1100_mounting_bracket
+domain: mechanical
+standard: as1100
+description: Australian Standard AS 1100.201 L-Type Stiffened Mounting Bracket (Third-Angle Projection, 3 orthographic views, slots, bore, gusset web, GD&T).
+sheet:
+  size: A3
+  orientation: landscape
+  scale: '1:1'
+  units: mm
+metadata:
+  drawing_no: AU-ME-2026-102
+  title: STIFFENED MOUNTING BRACKET
+  subtitle: L-TYPE HEAVY DUTY SHAFT SUPPORT
+  project: PERTH CONVEYOR UPGRADE
+  client: SOUTHERN MINING PTY LTD
+  material: AS 3678 GR.250 STEEL
+  weight: 3.10 kg
+  drawn_by: J. SMITH
+  checked_by: R. CHEN
+  approved_by: ''
+  rev: A
+  sheet_index: 1
+  sheet_total: 1
+  revisions:
+    - rev: A
+      date: '2026-12-01'
+      description: ISSUED FOR ENGINEERING REVIEW
+      author: J. SMITH
+      checker: R. CHEN
+parameters:
+  base_len:
+    value: 96.0
+    unit: mm
+    description: Base plate length (X)
+  width:
+    value: 62.0
+    unit: mm
+    description: Bracket overall width (Z)
+  height:
+    value: 68.0
+    unit: mm
+    description: Upright flange overall height (Y)
+  plate_thk:
+    value: 14.0
+    unit: mm
+    description: Base and upright plate thickness
+  rib_thk:
+    value: 10.0
+    unit: mm
+    description: Central triangular gusset thickness
+  bore_dia:
+    value: 26.0
+    unit: mm
+    tolerance: H7
+    description: Upright shaft mounting bore
+  bore_height:
+    value: 42.0
+    unit: mm
+    description: Bore center height from base bottom
+  slot_len:
+    value: 20.0
+    unit: mm
+    description: Base oblong slot length
+  slot_w:
+    value: 10.0
+    unit: mm
+    description: Base oblong slot width
+  slot_pitch:
+    value: 36.0
+    unit: mm
+    description: Center-to-center spacing between base slots
+critical_dimensions:
+  - id: BASE_LEN
+    label: Base Length
+    expected: 96.0
+    unit: mm
+    tolerance: 0.1
+    view: front
+  - id: HEIGHT
+    label: Overall Height
+    expected: 68.0
+    unit: mm
+    tolerance: 0.1
+    view: front
+  - id: WIDTH
+    label: Overall Width
+    expected: 62.0
+    unit: mm
+    tolerance: 0.1
+    view: top
+  - id: PLATE_THK
+    label: Plate Thickness
+    expected: 14.0
+    unit: mm
+    tolerance: 0.1
+    view: front
+  - id: BORE_DIA
+    label: Shaft Bore Diameter
+    expected: 26.0
+    unit: mm
+    tolerance: 0.05
+    dim_tolerance_text: H7
+    view: right
+  - id: BORE_H
+    label: Bore Centre Height
+    expected: 42.0
+    unit: mm
+    tolerance: 0.1
+    view: right
+notes:
+  - 1. ALL DIMENSIONS IN MILLIMETRES UNLESS OTHERWISE NOTED.
+  - 2. DO NOT SCALE FROM DRAWING. THIRD ANGLE PROJECTION TO AS 1100.201.
+  - 3. GENERAL TOLERANCES TO ISO 2768-mK. ALL FILLET WELDS 6mm CONTINUOUS (AS 1554.1 SP).
+  - 4. HOT-DIP GALVANISE AFTER FABRICATION TO AS/NZS 4680; REAM Ø26 H7 POST-GALV.
+review_policy:
+  require_human_approval: true
+  max_auto_fix_iterations: 3
+  enable_visual_review: true
+  min_text_height_mm: 2.5

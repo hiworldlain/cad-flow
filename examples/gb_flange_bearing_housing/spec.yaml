@@ -1,0 +1,127 @@
+schema_version: '1.0'
+task_id: gb_flange_bearing_housing
+domain: mechanical
+standard: gb_t
+description: 中国国标 GB/T 法兰轴承座 2D 机械零件工程图（第一角画法：主视图半剖 + 左视图含6孔阵与键槽，配形位公差与表面粗糙度）。
+sheet:
+  size: A3
+  orientation: landscape
+  scale: '1:1'
+  units: mm
+metadata:
+  drawing_no: GB-ME-2026-001
+  title: 法兰轴承座
+  subtitle: FLANGED BEARING HOUSING
+  project: 精密传动组件
+  material: 45 钢 (调质)
+  weight: 2.45 kg
+  drawn_by: 张工
+  checked_by: 李工
+  approved_by: ''
+  rev: A
+  sheet_index: 1
+  sheet_total: 1
+  revisions:
+    - rev: A
+      date: '2026-12-01'
+      description: 初始设计出图
+      author: 张工
+      checker: 李工
+parameters:
+  flange_od:
+    value: 140.0
+    unit: mm
+    description: 法兰盘外径
+  hub_od:
+    value: 78.0
+    unit: mm
+    description: 定位止口外径
+  bore_dia:
+    value: 40.0
+    unit: mm
+    tolerance: H7
+    description: 轴承安装内孔直径
+  step_bore_dia:
+    value: 52.0
+    unit: mm
+    description: 内阶梯退刀孔径
+  flange_thk:
+    value: 16.0
+    unit: mm
+    description: 法兰盘厚度
+  total_len:
+    value: 62.0
+    unit: mm
+    description: 轴承座总长度
+  step_depth:
+    value: 18.0
+    unit: mm
+    description: 阶梯孔深度
+  pcd:
+    value: 112.0
+    unit: mm
+    description: 螺栓孔分布圆直径
+  bolt_count:
+    value: 6
+    unit: pcs
+    description: 均布安装孔数量
+  bolt_hole_dia:
+    value: 11.0
+    unit: mm
+    description: 安装通孔直径
+  key_width:
+    value: 12.0
+    unit: mm
+    description: 键槽宽度
+  key_depth:
+    value: 3.3
+    unit: mm
+    description: 键槽深度
+critical_dimensions:
+  - id: FLANGE_OD
+    label: 法兰外径
+    expected: 140.0
+    unit: mm
+    tolerance: 0.1
+    view: left
+  - id: HUB_OD
+    label: 定位止口外径
+    expected: 78.0
+    unit: mm
+    tolerance: 0.1
+    view: front
+  - id: BORE_DIA
+    label: 轴承孔径
+    expected: 40.0
+    unit: mm
+    tolerance: 0.05
+    dim_tolerance_text: H7
+    view: front
+  - id: TOTAL_LEN
+    label: 总长
+    expected: 62.0
+    unit: mm
+    tolerance: 0.1
+    view: front
+  - id: FLANGE_THK
+    label: 法兰厚度
+    expected: 16.0
+    unit: mm
+    tolerance: 0.1
+    view: front
+  - id: PCD
+    label: 螺栓分布圆直径
+    expected: 112.0
+    unit: mm
+    tolerance: 0.1
+    view: left
+notes:
+  - 1. 材料 45 钢，调质处理 220~250 HBW；
+  - 2. 未注尺寸公差按 GB/T 1804-m 级，未注形位公差按 GB/T 1184-K 级；
+  - 3. 未注倒角均为 C1.5，锐边倒钝去毛刺，非加工面涂防锈底漆；
+  - 4. 全部尺寸单位为毫米 (mm)，按 GB/T 4458.1 第一角画法绘制。
+review_policy:
+  require_human_approval: true
+  max_auto_fix_iterations: 3
+  enable_visual_review: true
+  min_text_height_mm: 2.5

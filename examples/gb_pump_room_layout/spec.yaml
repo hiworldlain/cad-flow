@@ -1,0 +1,98 @@
+schema_version: '1.0'
+task_id: gb_pump_room_layout
+domain: architectural
+standard: gb_t
+description: 中国国标 GB/T 50001 工业循环水泵房设备平面布置图（1:50，含轴网、双线墙体、结构柱、门窗、离心泵及检修包络、配电柜、指北针与设备明细表）。
+sheet:
+  size: A3
+  orientation: landscape
+  scale: '1:50'
+  units: mm
+metadata:
+  drawing_no: GB-AR-2026-003
+  title: 循环水泵房设备平面布置图
+  subtitle: COOLING WATER PUMP ROOM LAYOUT
+  project: 华东智能制造园区公用工程
+  client: 园区建设项目管理部
+  drawn_by: 王工
+  checked_by: 陈工
+  approved_by: ''
+  rev: A
+  sheet_index: 1
+  sheet_total: 1
+  revisions:
+    - rev: A
+      date: '2026-12-01'
+      description: 施工图初版
+      author: 王工
+      checker: 陈工
+parameters:
+  room_width:
+    value: 10800.0
+    unit: mm
+    description: 泵房轴线总长度 (1-4轴)
+  room_depth:
+    value: 6600.0
+    unit: mm
+    description: 泵房轴线总宽度 (A-C轴)
+  wall_thickness:
+    value: 240.0
+    unit: mm
+    description: 砌体围护墙厚度
+  maintenance_aisle:
+    value: 1500.0
+    unit: mm
+    description: 设备检修主通道净宽
+critical_dimensions:
+  - id: GRID_X_TOTAL
+    label: 泵房总长
+    expected: 10800.0
+    unit: mm
+    tolerance: 5.0
+    view: plan
+  - id: GRID_Y_TOTAL
+    label: 泵房总宽
+    expected: 6600.0
+    unit: mm
+    tolerance: 5.0
+    view: plan
+  - id: AISLE_W
+    label: 主检修通道宽度
+    expected: 1500.0
+    unit: mm
+    tolerance: 5.0
+    view: plan
+bom:
+  - item_no: 1
+    tag: P-101A
+    name: 主循环离心泵
+    spec: Q=80m3/h H=45m 18.5kW
+    qty: 1
+    unit: 台
+  - item_no: 2
+    tag: P-101B
+    name: 备用循环离心泵
+    spec: Q=80m3/h H=45m 18.5kW
+    qty: 1
+    unit: 台
+  - item_no: 3
+    tag: TK-101
+    name: 稳压缓冲水箱
+    spec: Ø1600×2400 304SS
+    qty: 1
+    unit: 台
+  - item_no: 4
+    tag: MCC-01
+    name: 泵房配电控制柜
+    spec: 2200×800×2200 IP54
+    qty: 1
+    unit: 面
+notes:
+  - 1. 图中尺寸除标高以米(m)计外，其余均以毫米(mm)计，轴网按 GB/T 50001 标注；
+  - 2. 双点画线框表示设备 700mm 检修维护包络，严禁堆放杂物；
+  - 3. 水泵基础高出室内地坪 ±0.000 为 +0.200m，配电柜基础槽钢须可靠接地。
+review_policy:
+  require_human_approval: true
+  max_auto_fix_iterations: 3
+  enable_visual_review: true
+  min_text_height_mm: 2.5

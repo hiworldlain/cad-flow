@@ -1,0 +1,71 @@
+schema_version: '1.0'
+task_id: as1100_pump_skid_pid
+domain: pid
+standard: as1100
+description: Australian Standard AS 1100 / AS 1101 Process Water Booster Pump Skid P&ID (Feed Tank, Duty/Standby Centrifugal Pumps, Heat Exchanger, Isolation/Check/Control Valves, ISA-5.1 Instrumentation Loops).
+sheet:
+  size: A3
+  orientation: landscape
+  scale: NTS
+  units: mm
+metadata:
+  drawing_no: AU-PI-2026-201
+  title: BOOSTER PUMP SKID P&ID
+  subtitle: PROCESS COOLING WATER CIRCUIT
+  project: BRISBANE WATER TREATMENT PLANT
+  client: QUEENSLAND UTILITIES PTY LTD
+  drawn_by: A. TAYLOR
+  checked_by: M. ZHOU
+  approved_by: ''
+  rev: A
+  sheet_index: 1
+  sheet_total: 1
+  revisions:
+    - rev: A
+      date: '2026-12-01'
+      description: ISSUED FOR HAZOP & REVIEW
+      author: A. TAYLOR
+      checker: M. ZHOU
+parameters:
+  design_flow:
+    value: 120.0
+    unit: m3/h
+    description: Nominal skid flowrate
+  design_pressure:
+    value: 1000.0
+    unit: kPa
+    description: Pipework design pressure (PN10)
+bom:
+  - item_no: 1
+    tag: TK-101
+    name: Feed Buffer Tank
+    spec: 5.0m3 316L SS Vertical
+    qty: 1
+    unit: ea
+  - item_no: 2
+    tag: P-101A/B
+    name: Booster Pump (Duty/Stby)
+    spec: 120m3/h @ 55m 30kW
+    qty: 2
+    unit: ea
+  - item_no: 3
+    tag: E-101
+    name: Process Cooler
+    spec: Shell & Tube 450kW
+    qty: 1
+    unit: ea
+  - item_no: 4
+    tag: FCV-101
+    name: Flow Control Valve
+    spec: DN100 Pneumatic Fail-Close
+    qty: 1
+    unit: ea
+notes:
+  - "1. SCHEMATIC DIAGRAM ONLY (NTS). SYMBOLS TO AS 1101 & ISA-5.1."
+  - "2. LINE TAG FORMAT: [DN]-[FLUID]-[LINE NO.], E.G. 150-CW-101."
+  - "3. ALL ISOLATION VALVES ARE FULL-BORE FLANGED PN16 TO AS 2129 TABLE E."
+review_policy:
+  require_human_approval: true
+  max_auto_fix_iterations: 3
+  enable_visual_review: true
+  min_text_height_mm: 2.5
